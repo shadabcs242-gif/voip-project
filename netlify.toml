@@ -1,0 +1,16 @@
+[build]
+  base    = "frontend/voip-frontend"
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION          = "20"
+  CI                    = "false"
+  DISABLE_ESLINT_PLUGIN = "true"
+
+# SPA fallback — React Router handles routing on the client.
+# Without this, deep links like /dashboard or /agents will 404 on refresh.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

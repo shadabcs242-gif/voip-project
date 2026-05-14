@@ -1,0 +1,17 @@
+# Use this file when deploying from inside this directory directly
+# (e.g. `netlify deploy --prod` run from frontend/voip-frontend).
+# For Git-connected deploys, the netlify.toml at the repo root is used instead.
+
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION          = "20"
+  CI                    = "false"
+  DISABLE_ESLINT_PLUGIN = "true"
+
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

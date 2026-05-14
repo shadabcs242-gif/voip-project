@@ -42,17 +42,6 @@ app.post("/login", (req, res) => {
   });
 });
 
-// GET USERS API
-app.get("/users", (req, res) => {
-  db.query("SELECT username, status FROM users", (err, result) => {
-    if (err) return res.send([]);
-
-    res.send(result);
-  });
-});
-
-app.listen(5000, () => console.log("Server running on port 5000"));
-
 
 // 🔹 Get all users
 app.get("/users", (req, res) => {
@@ -66,4 +55,7 @@ app.get("/users", (req, res) => {
   });
 });
 
-
+// START SERVER (always last)
+app.listen(5000, "0.0.0.0", () => {
+  console.log("Server running on port 5000");
+});
